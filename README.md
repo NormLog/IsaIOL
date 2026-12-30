@@ -12,7 +12,7 @@ from some or all of them. Distinct norm identifiers allow priorities to
 distinguish sources that supply the same rule.
 
 IsaIOL formalizes the SAT-based reasoning methods underlying the
-[rio prover](https://github.com/leoprover/rio). The accompanying preprint
+[rio prover](https://github.com/NormLog/rio). The accompanying preprint
 describes the formalization, the extracted engine and its evaluation.[^1]
 
 For references to the IsaIOL software accompanying the preprint, please use
