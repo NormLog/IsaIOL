@@ -1,0 +1,25 @@
+# IsaSAT dependencies and native build artifacts
+/IOL/.deps/
+
+# Isabelle local session data
+.isabelle/
+heaps/
+
+# Poly/ML and native compilation
+*.heap
+*.o
+*.so
+*.dylib
+a.out
+
+# Python test infrastructure
+__pycache__/
+*.pyc
+
+# Editor and temporary files
+*~
+*.swp
+*.bak
+.DS_Store
+.idea/
+.vscode/
