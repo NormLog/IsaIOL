@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: "IsaIOL: Verified Automation of I/O Logics"
+message: "If you use IsaIOL in your research, please cite the software as follows."
+authors:
+  - family-names: Steen
+    given-names: Alexander
+    orcid: "https://orcid.org/0000-0001-8781-9462"
+version: "1"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24987386"
+repository-code: "https://github.com/NormLog/IsaIOL"
+url: "https://github.com/NormLog/IsaIOL"
+license: MIT
+abstract: >-
+  IsaIOL formalizes input/output logic in Isabelle/HOL and provides
+  executable reasoning procedures with machine-checked correctness
+  proofs. It supports constraints and preferences over norms.
+keywords:
+  - input/output logic
+  - normative reasoning
+  - deontic logic
+  - Isabelle/HOL
+  - formal verification
