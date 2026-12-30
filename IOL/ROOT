@@ -1,0 +1,6 @@
+session IO_Automation = HOL +
+  description "Classical I/O logics, verified finite reasoning procedures, Standard ML exports, and proof audit."
+  options [document = false]
+  sessions "HOL-Library"
+  theories
+    IO_Audit

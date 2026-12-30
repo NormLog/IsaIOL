@@ -1,0 +1,20 @@
+diff --git a/Weidenbach_Book/IsaSAT/code/src/isasat.c b/Weidenbach_Book/IsaSAT/code/src/isasat.c
+index b81bc5d..0abd665 100644
+--- a/Weidenbach_Book/IsaSAT/code/src/isasat.c
++++ b/Weidenbach_Book/IsaSAT/code/src/isasat.c
+@@ -1,4 +1,4 @@
+-#define _POSIX_C_SOURCE 2
++#define _POSIX_C_SOURCE 200809L
+ #include <assert.h>
+ #include <stdio.h>
+ #include <stdarg.h>
+@@ -11,6 +11,9 @@
+ 
+ #include "isasat_restart.h"
+ 
++extern PROFILE_CST IsaSAT_Profile_LLVM_IsaSAT_Profile_FOCUSED_MODE(void);
++extern PROFILE_CST IsaSAT_Profile_LLVM_IsaSAT_Profile_STABLE_MODE(void);
++
+ 
+ /* Put the model in an array to print it*/
+ typedef struct MODEL {

@@ -1,0 +1,166 @@
+diff --git a/Weidenbach_Book/CDCL/CDCL_NOT.thy b/Weidenbach_Book/CDCL/CDCL_NOT.thy
+index 0c4f2cc..658201f 100644
+--- a/Weidenbach_Book/CDCL/CDCL_NOT.thy
++++ b/Weidenbach_Book/CDCL/CDCL_NOT.thy
+@@ -968,12 +968,8 @@ proof -
+   have H: \<open>n < card (atms_of_ms A) \<Longrightarrow>
+     (map (\<lambda>L. if is_decided L then (2::nat) else 1) (rev (trail S)) @ replicate (card (atms_of_ms A) - card (atm_of ` lits_of_l (trail S))) 3) ! n = 3 \<Longrightarrow>
+     n \<ge> length (trail S)\<close> for n
+-    apply (auto simp: split: if_splits)
+-    unfolding nth_append
+-    by (smt (z3) One_nat_def Suc_1
+-      \<open>length (trail S) = card (atm_of ` lits_of_l (trail S))\<close> ex_map_conv
+-      length_map length_rev linorder_not_le n_not_Suc_n nth_mem numeral_3_eq_3
+-      numeral_eq_one_iff verit_eq_simplify(12))
++    using nth_map12_suffix3[of is_decided "rev (trail S)"]
++    by (simp only: length_rev)
+ 
+   show ?thesis
+     using 1 by (auto simp: in_dpll_mes_set_iff dest: H)
+diff --git a/Weidenbach_Book/IsaSAT/IsaSAT_Arena.thy b/Weidenbach_Book/IsaSAT/IsaSAT_Arena.thy
+index 1e7c2c1..c20ac06 100644
+--- a/Weidenbach_Book/IsaSAT/IsaSAT_Arena.thy
++++ b/Weidenbach_Book/IsaSAT/IsaSAT_Arena.thy
+@@ -1968,7 +1968,7 @@ proof -
+       apply -
+       apply (subst slice_irrelevant(3))
+       apply auto
+-      by (metis One_nat_def SIZE_SHIFT_def Suc_le_lessD Suc_pred \<open>\<lbrakk>i \<notin># dom_m N; C \<le> i; i \<in> vdom\<rbrakk> \<Longrightarrow> length (N \<propto> C) + 2 \<le> i - C\<close> add_leD2 diff_diff_cancel diff_le_self le_diff_iff' nat_le_Suc_less_imp that(1) that(2) verit_comp_simplify1(3)) 
++      by (metis One_nat_def SIZE_SHIFT_def Suc_le_lessD Suc_pred \<open>\<lbrakk>i \<notin># dom_m N; C \<le> i; i \<in> vdom\<rbrakk> \<Longrightarrow> length (N \<propto> C) + 2 \<le> i - C\<close> add_leD2 diff_diff_cancel diff_le_self le_diff_iff' nat_le_Suc_less_imp that(1) that(2) not_le)
+ 
+     have [simp]:
+       \<open>Misc.slice (i - 2) i (arena[C - SIZE_SHIFT := ASize (j - 2), C - POS_SHIFT := APos 0]) =
+@@ -1981,7 +1981,7 @@ proof -
+       apply (subst slice_irrelevant(3))
+       apply (auto simp: SHIFTS_def not_less_eq header_size_def linorder_class.not_le
+         split: if_splits)
+-      by (metis diff_diff_cancel diff_le_self le_diff_iff' less_or_eq_imp_le numeral_3_eq_3 verit_comp_simplify1(3))
++      by (metis diff_diff_cancel diff_le_self le_diff_iff' less_or_eq_imp_le numeral_3_eq_3 not_le)
+     show ?thesis
+       using that
+       using minimal_difference_between_invalid_index[OF valid C, of i]
+@@ -2096,7 +2096,7 @@ proof -
+       apply -
+       apply (subst slice_irrelevant(3))
+       apply auto
+-      by (metis One_nat_def SIZE_SHIFT_def Suc_le_lessD Suc_pred \<open>\<lbrakk>i \<notin># dom_m N; C \<le> i; i \<in> vdom\<rbrakk> \<Longrightarrow> length (N \<propto> C) + 2 \<le> i - C\<close> add_leD2 diff_diff_cancel diff_le_self le_diff_iff' nat_le_Suc_less_imp that(1) that(2) verit_comp_simplify1(3)) 
++      by (metis One_nat_def SIZE_SHIFT_def Suc_le_lessD Suc_pred \<open>\<lbrakk>i \<notin># dom_m N; C \<le> i; i \<in> vdom\<rbrakk> \<Longrightarrow> length (N \<propto> C) + 2 \<le> i - C\<close> add_leD2 diff_diff_cancel diff_le_self le_diff_iff' nat_le_Suc_less_imp that(1) that(2) not_le)
+ 
+     have [simp]:
+       \<open>Misc.slice (i - 2) i ?arena =
+@@ -2227,7 +2227,7 @@ proof -
+   have [simp]: \<open>i - 2 \<le> length arena\<close> and
+     [simp]: \<open>C - 2 = i - 2 \<longleftrightarrow> C =i\<close> if \<open>i \<in> vdm\<close> for i
+     apply (meson less_imp_diff_less less_imp_le_nat that valid valid_arena_def)
+-    by (metis C STATUS_SHIFT_def add_diff_inverse_nat arena_lifting(16) that valid valid_arena_in_vdom_le_arena(2) verit_comp_simplify1(3))
++    by (metis C STATUS_SHIFT_def add_diff_inverse_nat arena_lifting(16) that valid valid_arena_in_vdom_le_arena(2) not_le)
+   have [iff]: \<open>arena_dead_clause (Misc.slice (i - 2) i (arena_set_status arena C b)) \<longleftrightarrow>
+     arena_dead_clause (Misc.slice (i - 2) i arena)\<close>
+     if \<open>i \<notin># dom_m N\<close> and \<open>i \<in> vdm\<close> for i
+@@ -2248,7 +2248,7 @@ proof -
+     apply (smt (verit, ccfv_SIG) C Nat.diff_add_assoc2 STATUS_SHIFT_def arena_lifting(1)
+       arena_shift_distinct(16) diff_diff_cancel diff_is_0_eq nat.simps(3) nat_le_linear
+       not_add_less1 not_gr0 numeral_2_eq_2 valid zero_less_diff)
+-      using C SIZE_SHIFT_def arena_lifting(1) valid verit_comp_simplify1(3) by fastforce
++      using C SIZE_SHIFT_def arena_lifting(1) valid not_le by fastforce
+ 
+   have [iff]: \<open>C - header_size (N \<propto> C) \<le> length arena\<close>
+     by (meson C arena_lifting(2) less_imp_diff_less less_imp_le_nat valid)
+diff --git a/Weidenbach_Book/IsaSAT/IsaSAT_Initialisation_LLVM.thy b/Weidenbach_Book/IsaSAT/IsaSAT_Initialisation_LLVM.thy
+index 995e20e..78f4cef 100644
+--- a/Weidenbach_Book/IsaSAT/IsaSAT_Initialisation_LLVM.thy
++++ b/Weidenbach_Book/IsaSAT/IsaSAT_Initialisation_LLVM.thy
+@@ -180,7 +180,8 @@ sepref_def hp_init_ACIDS0_code
+   is \<open>uncurry hp_init_ACIDS0\<close>
+   :: \<open>(arl64_assn atom_assn)\<^sup>k *\<^sub>a sint64_nat_assn\<^sup>k \<rightarrow>\<^sub>a hp_assn\<close>
+   unfolding hp_init_ACIDS0_def
+-    array_fold_custom_replicate op_list_replicate_def[symmetric]
++  apply (rewrite in \<open>(_, _, _, _, \<hole>, _)\<close> larray_fold_custom_replicate)
++  unfolding array_fold_custom_replicate op_list_replicate_def[symmetric]
+     atom.fold_option hp_assn_def
+   apply (annot_unat_const \<open>TYPE(64)\<close>)
+   by sepref
+diff --git a/Weidenbach_Book/IsaSAT/IsaSAT_Literals_LLVM.thy b/Weidenbach_Book/IsaSAT/IsaSAT_Literals_LLVM.thy
+index 9526101..f1724a0 100644
+--- a/Weidenbach_Book/IsaSAT/IsaSAT_Literals_LLVM.thy
++++ b/Weidenbach_Book/IsaSAT/IsaSAT_Literals_LLVM.thy
+@@ -297,8 +297,8 @@ end
+ method_setup annot_all_atm_idxs = \<open>Scan.succeed (fn ctxt => SIMPLE_METHOD'
+     let
+       val ctxt = put_simpset HOL_basic_ss ctxt
+-      val ctxt = ctxt addsimps @{thms annot_index_of_atm'}
+-      val ctxt = ctxt addsimprocs [@{simproc NO_MATCH}]
++      val ctxt = Simplifier.add_simps @{thms annot_index_of_atm'} ctxt
++      val ctxt = Simplifier.add_proc @{simproc NO_MATCH} ctxt
+     in
+       simp_tac ctxt
+     end
+diff --git a/Weidenbach_Book/Pairing_Heap/Pairing_Heaps.thy b/Weidenbach_Book/Pairing_Heap/Pairing_Heaps.thy
+index c0b2429..8d403f7 100644
+--- a/Weidenbach_Book/Pairing_Heap/Pairing_Heaps.thy
++++ b/Weidenbach_Book/Pairing_Heap/Pairing_Heaps.thy
+@@ -5,6 +5,10 @@ theory Pairing_Heaps
+     Heaps_Abs
+ begin
+ 
++lemma if_Some_None_eq_None:
++  "((if P then Some v else None) = None) = (\<not> P)"
++  by simp
++
+ section \<open>Pairing Heaps\<close>
+ 
+ subsection \<open>Genealogy Over Pairing Heaps\<close>
+diff --git a/Weidenbach_Book/Watched_Literals/Watched_Literals_List_Inprocessing.thy b/Weidenbach_Book/Watched_Literals/Watched_Literals_List_Inprocessing.thy
+index e8bc0e1..3383f30 100644
+--- a/Weidenbach_Book/Watched_Literals/Watched_Literals_List_Inprocessing.thy
++++ b/Weidenbach_Book/Watched_Literals/Watched_Literals_List_Inprocessing.thy
+@@ -1360,7 +1360,7 @@ proof -
+       all_learned_lits_of_l_def get_learned_clss_l_def
+       dest!: multi_member_split[of _ \<open>dom_m _\<close>]
+       cong: )
+-    apply (smt (verit, best) image_mset_cong2)+
++    apply (smt (z3) image_mset_cong2)+
+     done
+    have in_lits_prop:
+      \<open>C \<in># dom_m aa \<and> count_decided a = 0 \<and> ab = None \<and> di = {#} \<and> no_dup a \<and> C \<noteq> 0 \<Longrightarrow>
+@@ -1421,7 +1421,7 @@ proof -
+           cong: )
+         apply (metis in_clause_in_all_lits_of_m set_mset_mset)
+         apply (metis all_lits_of_m_add_mset member_add_mset multi_member_split set_mset_mset)
+-        apply (smt (verit, best) image_mset_cong2)+
++        apply (smt (z3) image_mset_cong2)+
+         done
+       subgoal
+         using assms distinct_mset_dom[of bj]  distinct_mset_dom[of aa]
+@@ -1434,10 +1434,10 @@ proof -
+           all_learned_lits_of_l_def get_learned_clss_l_def
+           dest!: multi_member_split[of _ \<open>dom_m _\<close>]
+           cong: )
+-        apply (smt (verit, best) image_mset_cong2)+
++        apply (smt (z3) image_mset_cong2)+
+         apply (metis in_clause_in_all_lits_of_m set_mset_mset)
+         apply (metis all_lits_of_m_add_mset member_add_mset multi_member_split set_mset_mset)
+-        apply (smt (verit, best) image_mset_cong2)+
++        apply (smt (z3) image_mset_cong2)+
+         done
+       done
+ 
+diff --git a/Weidenbach_Book/Weidenbach_Book_Base/WB_List_More.thy b/Weidenbach_Book/Weidenbach_Book_Base/WB_List_More.thy
+index 0b15234..5985cc1 100644
+--- a/Weidenbach_Book/Weidenbach_Book_Base/WB_List_More.thy
++++ b/Weidenbach_Book/Weidenbach_Book_Base/WB_List_More.thy
+@@ -5,6 +5,14 @@ theory WB_List_More
+     "HOL-Eisbach.Eisbach_Tools"
+     "HOL-Library.FuncSet"
+ begin
++
++lemmas add_mset_add_single = add_single_right_eq_add_mset[symmetric]
++
++lemma nth_map12_suffix3:
++  "(map (\<lambda>x. if P x then (2::nat) else 1) xs @ replicate k 3) ! n = 3
++    \<Longrightarrow> length xs \<le> n"
++  by (auto simp: nth_append split: if_splits)
++
+ text \<open>This theory contains various lemmas that have been used in the formalisation. Some of them
+ could probably be moved to the Isabelle distribution or
+ \<^theory>\<open>Nested_Multisets_Ordinals.Multiset_More\<close>.

@@ -1,0 +1,35 @@
+session IO_IsaSAT_Syntax in input = Isabelle_LLVM +
+  description "Maps the core CNF representation to the clausal semantics used by IsaSAT."
+  options [document = false]
+  sessions IO_Automation Entailment_Definition
+  theories IO_IsaSAT_Input
+
+session IO_IsaSAT_Logic in logic = Watched_Literals +
+  description "Caches the upstream logical solver and audits its bounded correctness theorem."
+  options [document = false]
+  sessions IsaSAT
+  theories IO_IsaSAT_Logic
+
+session IO_IsaSAT_Procedures in procedures = IO_IsaSAT_Logic +
+  description "Caches the expensive LLVM procedure refinements shared by the native build."
+  options [document = false]
+  sessions IsaSAT
+  theories IO_IsaSAT_Procedures
+
+session IO_IsaSAT_Code in code = IO_IsaSAT_Procedures +
+  description "Checks the top-level LLVM correctness theorem and caches the solver code theories."
+  options [document = false]
+  sessions IsaSAT
+  theories IO_IsaSAT_Code
+
+session IO_IsaSAT_Bridge in bridge = IO_IsaSAT_Logic +
+  description "Relates conclusive solver answers to the core partial-CNF backend contract."
+  options [document = false]
+  sessions IO_IsaSAT_Syntax
+  theories IO_IsaSAT_Bridge
+
+session IO_IsaSAT = IO_IsaSAT_Code +
+  description "Audits both proof branches and exports fresh LLVM and a matching C header."
+  options [document = false]
+  sessions IO_IsaSAT_Bridge
+  theories IO_IsaSAT_Native
